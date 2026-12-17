@@ -7,13 +7,13 @@
   color-scheme: light;
 
   --page: #f1eee5;
-  --surface: #e9e5d9;
-  --surface-raised: #f7f5ee;
+  --surface: #e8e3d6;
+  --surface-raised: #fbf9f2;
   --ink: #292a25;
-  --ink-soft: #626158;
-  --muted: #918d80;
-  --faint: #b4afa1;
-  --rule: #d5d0c2;
+  --ink-soft: #55544b;
+  --muted: #716e63;
+  --faint: #a09b8e;
+  --rule: #c9c3b5;
 
   --signal: #ae4935;
   --signal-soft: #f0dfd8;
@@ -72,7 +72,9 @@ body {
   font-family: var(--sans);
   font-size: 13px;
   line-height: 1.5;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 button,
@@ -401,6 +403,38 @@ h1 {
 
 .register-heading {
   justify-content: space-between;
+}
+
+.register-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dataset-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.dataset-control select {
+  min-height: 32px;
+  padding: 5px 26px 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 10px var(--mono);
+  cursor: pointer;
+}
+
+.dataset-control select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* =========================================================
@@ -770,6 +804,19 @@ h1 {
     font-size: 18px;
   }
 
+  .register-heading {
+    flex-wrap: wrap;
+  }
+
+  .register-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dataset-control select {
+    max-width: 155px;
+  }
   .section-note {
     font-size: 8px;
   }

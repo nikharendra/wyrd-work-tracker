@@ -131,9 +131,20 @@
             <h2 id="register-heading">Complete register</h2>
           </div>
 
-          <span class="section-note" id="register-count">
-            ALL RECORDS
-          </span>
+                   <div class="register-controls">
+            <label class="dataset-control" for="dataset-mode">
+              <span>DATASET</span>
+              <select id="dataset-mode">
+                <option value="normal">Normal · 50</option>
+                <option value="empty">Empty · 0</option>
+                <option value="overloaded">Overloaded · 250</option>
+              </select>
+            </label>
+
+            <span class="section-note" id="register-count">
+              ALL RECORDS
+            </span>
+          </div>
         </div>
 
         <!-- Search and filters -->
