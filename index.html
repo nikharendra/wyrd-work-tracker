@@ -3,55 +3,243 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
+
+  <meta name="theme-color" content="#f1eee5">
+  <meta
+    name="description"
+    content="A production workspace for tracking deadlines, priorities and team workload."
+  >
+
+  <title>Work Ledger — Production Workspace</title>
+
+  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+  <div class="workspace">
 
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
+    <!-- Workspace header -->
+    <header class="masthead">
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
-    </nav>
-  </aside>
+      <a class="wordmark" href="#" aria-label="Work Ledger home">
+        <span class="wordmark-symbol">W.</span>
+        <span>WORK LEDGER</span>
+      </a>
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+      <div class="masthead-right">
+        <span class="workspace-label">PRODUCTION / 01</span>
+
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch color theme"
+        >
+          <span id="theme-label">DARK MODE</span>
+        </button>
+      </div>
+
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+    <main class="main-content">
+
+      <!-- Page introduction -->
+      <section class="page-intro">
+
+        <div class="intro-copy">
+          <p class="eyebrow">STUDIO OPERATIONS / WORK REGISTER</p>
+
+          <h1>All work<span class="heading-period">.</span></h1>
+
+          <p class="subtitle" id="subtitle">
+            Loading production records...
+          </p>
+        </div>
+
+        <div class="reference-date">
+          <span class="field-label">REFERENCE DATE</span>
+          <time id="reference-date">—</time>
+        </div>
+
+      </section>
+
+      <!-- Operational overview -->
+      <section class="attention-section" aria-labelledby="attention-heading">
+
+        <div class="section-heading">
+          <span class="section-index">01</span>
+          <h2 id="attention-heading">Attention required</h2>
+          <span class="section-note">LIVE WORKLOAD</span>
+        </div>
+
+        <div class="attention-grid">
+
+          <article class="attention-item attention-overdue">
+            <span class="attention-label">OVERDUE</span>
+            <strong id="overdue-count">—</strong>
+            <span class="attention-description">Past deadline / unfinished</span>
+          </article>
+
+          <article class="attention-item attention-blocked">
+            <span class="attention-label">BLOCKED</span>
+            <strong id="blocked-count">—</strong>
+            <span class="attention-description">Unable to progress</span>
+          </article>
+
+          <article class="attention-item attention-today">
+            <span class="attention-label">DUE TODAY</span>
+            <strong id="today-count">—</strong>
+            <span class="attention-description">Deadline falls today</span>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- Priority queue -->
+      <section class="priority-section" aria-labelledby="priority-heading">
+
+        <div class="section-heading">
+          <span class="section-index">02</span>
+          <h2 id="priority-heading">Priority queue</h2>
+          <span class="section-note" id="priority-summary">
+            NEEDS ATTENTION FIRST
+          </span>
+        </div>
+
+        <div id="priority-list" class="priority-list">
+          <p class="loading-message">Loading priority work...</p>
+        </div>
+
+      </section>
+
+      <!-- Complete work register -->
+      <section class="register-section" aria-labelledby="register-heading">
+
+        <div class="section-heading register-heading">
+          <div class="register-title">
+            <span class="section-index">03</span>
+            <h2 id="register-heading">Complete register</h2>
+          </div>
+
+          <span class="section-note" id="register-count">
+            ALL RECORDS
+          </span>
+        </div>
+
+        <!-- Search and filters -->
+        <div class="filter-panel">
+
+          <label class="search-field">
+            <span class="visually-hidden">Search work</span>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Find work, ID or brand..."
+            >
+          </label>
+
+          <label class="filter-control">
+            <span class="visually-hidden">Filter by client</span>
+            <select id="client-filter">
+              <option value="">All clients</option>
+            </select>
+          </label>
+
+          <label class="filter-control">
+            <span class="visually-hidden">Filter by status</span>
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option value="todo">To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="client_review">Client review</option>
+              <option value="blocked">Blocked</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+
+          <label class="filter-control">
+            <span class="visually-hidden">Filter by priority</span>
+            <select id="priority-filter">
+              <option value="">All priorities</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="normal">Normal</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+
+          <label class="filter-control">
+            <span class="visually-hidden">Filter by owner</span>
+            <select id="owner-filter">
+              <option value="">All owners</option>
+            </select>
+          </label>
+
+          <button id="reset-filters" class="reset-button" type="button">
+            RESET
+          </button>
+
+        </div>
+
+        <!-- Work table -->
+        <div class="table-container">
+
+          <table class="work-table">
+
+            <thead>
+              <tr>
+                <th scope="col">REFERENCE</th>
+                <th scope="col">WORK ITEM</th>
+                <th scope="col">CLIENT / BRAND</th>
+                <th scope="col">STATUS</th>
+                <th scope="col">PRIORITY</th>
+                <th scope="col">OWNER</th>
+                <th scope="col">DEADLINE</th>
+              </tr>
+            </thead>
+
+            <tbody id="rows">
+              <tr>
+                <td colspan="7" class="loading-cell">
+                  Loading work records...
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-mark">—</span>
+            <h3>Nothing to show.</h3>
+            <p>No work matches the current search or filters.</p>
+            <button id="empty-reset" type="button">
+              CLEAR FILTERS
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="workspace-footer">
+      <span>WORK LEDGER / STUDIO OPERATIONS</span>
+      <span>INTERNAL WORK REGISTER</span>
+    </footer>
+
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>
